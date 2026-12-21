@@ -5,6 +5,7 @@ from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.label import Label
 from kivy.properties import NumericProperty
 
+from dro.components.plot import position_mm
 from dro.dispatchers.axis import AxisDispatcher
 from dro.utils.kv_loader import load_kv
 
@@ -70,7 +71,7 @@ class CoordsOverlay(BoxLayout):
         v_idx = int(self.plane_v_index)
 
         for i, axis, lbl in self._tool_labels:
-            pos = axis.scaledPosition
+            pos = position_mm(axis)
             text = f"{axis.axis_name}: {pos:0.3f}"
             if lbl.text != text:
                 lbl.text = text
@@ -86,7 +87,7 @@ class CoordsOverlay(BoxLayout):
                 lbl.text = text
 
         for i, axis, lbl in self._dtg_labels:
-            tool_pos = axis.scaledPosition
+            tool_pos = position_mm(axis)
             if i == h_idx:
                 text = f"{axis.axis_name}: {self.selected_x - tool_pos:0.3f}"
             elif i == v_idx:
